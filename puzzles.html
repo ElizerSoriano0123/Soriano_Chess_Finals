@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chess Puzzles – The Elizers Academy</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+ :root {
+      --cream:       #f5f0e8;
+      --dark:        #1a1008;
+      --brown:       #4a2c0a;
+      --brown-light: #7a4f2a;
+      --border:      #d6c9ae;
+      --blue:        #3a5a9a;
+      --blue-mid:    #4a6abf;
+      --blue-light:  #6a8ad4;
+      --purple:      #6a4abf;
+    }
+
+    
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f0e8;
+  color: #1a1008;
+}
+
+/* NAV */
+nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  height: 72px;
+  background: #fff;
+  border-bottom: 2px solid #111;
+  padding: 0 24px;
+}
+
+.nav-center {
+  justify-self: center;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+   .nav-links a:hover { color: var(--brown); }
+
+    .nav-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--dark);
+    }
+
+    .profile-avatar svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .profile-info .title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-align: right;
+    }
+
+    .profile-info .role {
+      font-size: 11px;
+      color: var(--brown-light);
+      text-align: right;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+      justify-self: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color 0.2s;
+    }
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 32px;
+  background: #fff;
+  border-bottom: 1px solid #222;
+}
+
+.badge {
+  background: #222;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+/* MAIN */
+.main {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 32px;
+}
+
+/* BOARD */
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 70px);
+  grid-template-rows: repeat(8, 70px);
+  border: 6px solid #222;
+}
+
+.square {
+  width: 70px;
+  height: 70px;
+  font-size: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.white { background: #f6f6f6; }
+.green { background: #2a9b75; }
+
+.piece {
+  cursor: grab;
+}
+
+/* SIDE */
+.side {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.box {
+  background: #fff;
+  border: 2px solid #4a6abf;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.box h4 {
+  font-size: 12px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+button {
+  padding: 12px;
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    padding: 16px;
+  }
+
+  nav > * {
+    width: 100%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    position: static;
+    transform: none;
+    margin-top: 12px;
+  }
+
+  .nav-logo,
+  .nav-profile,
+  .nav-center,
+  .page-header,
+  .hero,
+  .header,
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  main {
+    padding: 20px 16px;
+  }
+
+  .courses-grid,
+  .skill-grid,
+  .lessons-grid,
+  .achievement-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card,
+  .skill-card,
+  .lesson-card,
+  .puzzle-card,
+  .achievement-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .course-thumb,
+  .lesson-thumb,
+  .mini-board,
+  .board,
+  iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .course-thumb img,
+  .lesson-thumb img {
+    width: 100%;
+    height: auto;
+  }
+
+  .progress-circle {
+    position: static;
+    margin: 12px auto 0;
+  }
+
+  .center-buttons,
+  .button-row,
+  .btn-row,
+  .side-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    padding: 14px 12px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .btn-back,
+  .course-btn,
+  button {
+    width: 100%;
+  }
+
+  h1,
+  .course-title,
+  .card-title .level,
+  .logo-text .name,
+  .center-title {
+    font-size: 1rem;
+  }
+
+  .board {
+    grid-template-columns: repeat(8, minmax(20px, 1fr));
+    grid-template-rows: repeat(8, minmax(20px, 1fr));
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-logo">
+         <img src="ui4.png" alt="The Elizers Academy" style="height: 44px;">
+    <div class="logo-text">
+      <div class="name">The Elizers Academy</div>
+      <div class="sub">Chess Learning</div>
+    </div>
+  </div>
+  
+  <ul class="nav-links">
+    <li><a href="#">Puzzles</a></li>
+  </ul>
+
+  <div class="nav-profile">
+    <div class="profile-info">
+      <div class="title">Profile</div>
+      <div class="role">Chess Master</div>
+    </div>
+    <div class="profile-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+  </div>
+</nav>
+
+  
+<div class="header">
+  <div class="badge" id="turnBadge">BLACK TO MOVE</div>
+  <h1 id="puzzleTitle">FIND THE MATE IN 1</h1>
+</div>
+
+<div class="main">
+
+  <div class="board" id="board"></div>
+
+  <div class="side">
+    <div class="box">
+      <h4>Puzzle Rating</h4>
+      <div class="value" id="rating">0</div>
+    </div>
+
+    <div class="box">
+      <h4>Timer</h4>
+      <div class="value" id="timer">00:30</div>
+    </div>
+
+    <div class="box">
+      <h4>Success Streak</h4>
+      <div class="value">🔥 <span id="streak">0</span></div>
+    </div>
+
+    <button onclick="submitMove()">SUBMIT MOVE</button>
+
+    <div class="buttons">
+      <button onclick="goBack()">BACK</button>
+      <button onclick="nextPuzzle()">NEXT</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const PIECES = {
+  wK:"♔", wQ:"♕", wR:"♖", wB:"♗", wN:"♘", wP:"♙",
+  bK:"♚", bQ:"♛", bR:"♜", bB:"♝", bN:"♞", bP:"♟"
+};
+
+/* PUZZLES */
+const puzzles = [
+  {
+    title: "FIND THE MATE IN 1",
+    turn: "BLACK TO MOVE",
+    position: { h8:"bR", g7:"wQ", h6:"wK", e8:"bK" },
+    solution: { from:"h8", to:"h1" }
+  },
+  {
+    title: "FIND THE MATE IN 1",
+    turn: "WHITE TO MOVE",
+    position: { g8:"wQ", h6:"bP", h8:"bK", f6:"wK" },
+    solution: { from:"g8", to:"h8" }
+  }
+];
+
+let current = 0;
+let position = {};
+let userMove = null;
+let rating = 0;
+let streak = 0;
+let timeLeft = 30;
+let timer;
+
+/* BUILD BOARD */
+const board = document.getElementById("board");
+for(let r=8;r>=1;r--){
+  for(let f=0;f<8;f++){
+    const sq = document.createElement("div");
+    sq.id = String.fromCharCode(97+f)+r;
+    sq.className = "square " + ((r+f)%2===0?"white":"green");
+    sq.ondragover = e=>e.preventDefault();
+    sq.ondrop = dropPiece;
+    board.appendChild(sq);
+  }
+}
+
+function dragPiece(e){
+  userMove = { from: e.target.parentElement.id, to:null };
+}
+
+function dropPiece(e){
+  if(!userMove) return;
+  userMove.to = e.currentTarget.id;
+  position[userMove.to] = position[userMove.from];
+  delete position[userMove.from];
+  render();
+}
+
+function loadPuzzle(){
+  clearInterval(timer);
+  timeLeft = 30;
+  document.getElementById("timer").textContent = "00:30";
+
+  userMove = null;
+  position = {...puzzles[current].position};
+
+  document.getElementById("puzzleTitle").textContent = puzzles[current].title;
+  document.getElementById("turnBadge").textContent = puzzles[current].turn;
+
+  render();
+  startTimer();
+}
+
+function render(){
+  document.querySelectorAll(".square").forEach(s=>s.innerHTML="");
+  for(let sq in position){
+    const p = document.createElement("span");
+    p.textContent = PIECES[position[sq]];
+    p.className = "piece";
+    p.draggable = true;
+    p.ondragstart = dragPiece;
+    document.getElementById(sq).appendChild(p);
+  }
+}
+
+function startTimer(){
+  timer = setInterval(()=>{
+    timeLeft--;
+    document.getElementById("timer").textContent =
+      "00:" + String(timeLeft).padStart(2,"0");
+    if(timeLeft<=0){
+      clearInterval(timer);
+      fail();
+    }
+  },1000);
+}
+
+function submitMove(){
+  if(!userMove) return fail();
+
+  const sol = puzzles[current].solution;
+  if(userMove.from===sol.from && userMove.to===sol.to){
+    rating += 25;
+    streak++;
+    document.getElementById("rating").textContent = rating;
+    document.getElementById("streak").textContent = streak;
+    nextPuzzle();
+  } else {
+    fail();
+  }
+}
+
+function fail(){
+  streak = 0;
+  document.getElementById("streak").textContent = streak;
+  loadPuzzle();
+}
+
+function nextPuzzle(){
+  current = (current + 1) % puzzles.length;
+  loadPuzzle();
+}
+
+function goBack(){
+  window.location.href = "dashboard.html";
+}
+
+loadPuzzle();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – The Elizers Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #f5f0e8;
+      --dark:         #1a1008;
+      --brown:        #4a2c0a;
+      --brown-light:  #7a4f2a;
+      --border:       #d6c9ae;
+      --teal:         #2a7a6a;
+      --teal-light:   #e6f4f1;
+      --red-light:    #fce8e8;
+      --blue-light:   #e8eef8;
+      --blue:         #3a5a9a;
+      --red:          #c0392b;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 2px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo img, .nav-logo .logo-icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .nav-logo svg {
+      width: 48px;
+      height: 48px;
+      fill: var(--brown);
+    }
+
+    .logo-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-text .sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brown-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--brown); }
+
+    .nav-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--dark);
+    }
+
+    .profile-avatar svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .profile-info .title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-align: right;
+    }
+
+    .profile-info .role {
+      font-size: 11px;
+      color: var(--brown-light);
+      text-align: right;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      padding: 18px 32px;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--brown);
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 32px;
+    }
+
+    /* ── SKILL CARDS ── */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .skill-card {
+      border-radius: 10px;
+      border: 2px solid var(--dark);
+      padding: 18px 16px 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-card.beginner     { background: var(--blue-light); }
+    .skill-card.intermediate { background: var(--teal-light); }
+    .skill-card.expert       { background: var(--red-light); }
+
+    .card-number {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 26px;
+      height: 26px;
+      background: var(--dark);
+      color: #fff;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-card.beginner     .card-number { background: var(--blue); }
+    .skill-card.intermediate .card-number { background: var(--teal); }
+    .skill-card.expert       .card-number { background: var(--red); }
+
+    .card-title {
+      text-align: center;
+      margin-bottom: 2px;
+      padding-top: 4px;
+    }
+
+    .card-title .level {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .skill-card.beginner     .level { color: var(--blue); }
+    .skill-card.intermediate .level { color: var(--teal); }
+    .skill-card.expert       .level { color: var(--red); }
+
+    .card-title .sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+
+    .card-icons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .card-icons svg {
+      width: 52px;
+      height: 52px;
+    }
+
+    .skill-card.beginner     .card-icons svg { fill: #3a5a9a; opacity: 0.85; }
+    .skill-card.intermediate .card-icons svg { fill: var(--brown); }
+    .skill-card.expert       .card-icons svg { fill: #b8860b; }
+
+    .card-list {
+      list-style: disc;
+      padding-left: 18px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--dark);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    /* progress bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #ccc;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .skill-card.beginner     .progress-fill { background: var(--blue); width: 15%; }
+    .skill-card.intermediate .progress-fill { background: var(--teal); width: 45%; }
+    .skill-card.expert       .progress-fill { background: var(--red);  width: 80%; }
+
+    .progress-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dark);
+      white-space: nowrap;
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 10px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-start:hover  { background: var(--brown); }
+    .btn-start:active { transform: scale(0.98); }
+
+    /* ── FEATURED LESSONS ── */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+      color: var(--dark);
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .lesson-card {
+      background: var(--teal);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .lesson-card:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .lesson-thumb {
+      width: 52px;
+      height: 52px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lesson-thumb svg {
+      width: 28px;
+      height: 28px;
+      fill: #fff;
+      opacity: 0.8;
+    }
+
+    .lesson-card p {
+      font-size: 12px;
+      font-weight: 500;
+      color: #fff;
+      line-height: 1.4;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-cols {
+      display: flex;
+      gap: 40px;
+    }
+
+    .footer-col .heading {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .footer-col .link {
+      font-size: 11px;
+      color: #bbb;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-social span {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fff;
+      margin-right: 4px;
+    }
+
+    .social-icon {
+      width: 28px;
+      height: 28px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .social-icon:hover { background: var(--brown-light); }
+
+    .social-icon svg {
+      width: 14px;
+      height: 14px;
+      fill: #fff;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: #aaa;
+      white-space: nowrap;
+    }
+
+    /* Chess piece SVGs inline */
+    .pawn-svg   { display:block; }
+    .knight-svg { display:block; }
+    .crown-svg  { display:block; }
+  }
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    padding: 16px;
+  }
+
+  nav > * {
+    width: 100%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    position: static;
+    transform: none;
+    margin-top: 12px;
+  }
+
+  .nav-logo,
+  .nav-profile,
+  .nav-center,
+  .page-header,
+  .hero,
+  .header,
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  main {
+    padding: 20px 16px;
+  }
+
+  .courses-grid,
+  .skill-grid,
+  .lessons-grid,
+  .achievement-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card,
+  .skill-card,
+  .lesson-card,
+  .puzzle-card,
+  .achievement-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .course-thumb,
+  .lesson-thumb,
+  .mini-board,
+  .board,
+  iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .course-thumb img,
+  .lesson-thumb img {
+    width: 100%;
+    height: auto;
+  }
+
+  .progress-circle {
+    position: static;
+    margin: 12px auto 0;
+  }
+
+  .center-buttons,
+  .button-row,
+  .btn-row,
+  .side-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    padding: 14px 12px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .btn-back,
+  .course-btn,
+  button {
+    width: 100%;
+  }
+
+  h1,
+  .course-title,
+  .card-title .level,
+  .logo-text .name,
+  .center-title {
+    font-size: 1rem;
+  }
+
+  .board {
+    grid-template-columns: repeat(8, minmax(20px, 1fr));
+    grid-template-rows: repeat(8, minmax(20px, 1fr));
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <!-- Replace src with your logo image -->
+         <img src="ui4.png" alt="The Elizers Academy" style="height: 44px;">
+    <div class="logo-text">
+      <div class="name">The Elizers Academy</div>
+      <div class="sub">Chess Learning</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+   <li><a href="lesson.html">Lessons</a></li>
+    <li><a href="puzzles.html">Puzzles</a></li>
+    <li><a href="courses.html">Courses</a></li>
+  </ul>
+
+  <div class="nav-profile">
+    <div class="profile-info">
+      <div class="title">Profile</div>
+      <div class="role">Chess Master</div>
+    </div>
+    <div class="profile-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">Welcome Chessmaster! Choose Your Skill to Level Begin.</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- SKILL CARDS -->
+  <div class="skill-grid">
+
+    <!-- BEGINNER -->
+    <div class="skill-card beginner">
+      <div class="card-number">1</div>
+      <div class="card-title">
+        <div class="level">Beginner</div>
+        <div class="sub">Foundations</div>
+      </div>
+      <div class="card-icons">
+        <!-- pawn -->
+        <img src="pawn.png" alt="The Elizers Academy" style="height: 100px;">
+        <!-- laurel suggestion with simple leaf shapes -->
+         <img src="leaves.png" alt="The Elizers Academy" style="height: 100px;">
+      </div>
+      <ul class="card-list">
+        <li>Learn how each chess piece moves and captures.</li>
+        <li>Understand basic rules, check, and checkmate.</li>
+        <li>Practice simple openings and endgame ideas.</li>
+      </ul>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <span class="progress-pct">-15%</span>
+      </div>
+      <button class="btn-start"  onclick="window.location.href='beginner.html'">Start Lessons</button>
+    </div>
+
+    <!-- INTERMEDIATE -->
+    <div class="skill-card intermediate">
+      <div class="card-number">2</div>
+      <div class="card-title">
+        <div class="level">Intermediate</div>
+        <div class="sub">Strategy</div>
+      </div>
+      <div class="card-icons">
+        <img src="horseL.png" alt="The Elizers Academy" style="height: 100px;">
+        <img src="bishop.png" alt="The Elizers Academy" style="height: 100px;">
+      </div>
+      <ul class="card-list">
+        <li>Develop strong opening principles and piece coordination.</li>
+        <li>Learn tactical patterns like pins, forks, and skewers.</li>
+        <li>Improve middlegame planning and pawn structure play.</li>
+      </ul>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <span class="progress-pct">-45%</span>
+      </div>
+      <button class="btn-start" onclick="window.location.href='intermediate.html'">Start Lessons</button>
+    </div>
+    
+    <!-- EXPERT -->
+    <div class="skill-card expert">
+      <div class="card-number">3</div>
+      <div class="card-title">
+        <div class="level">Expert</div>
+        <div class="sub">Mastery</div>
+      </div>
+      <div class="card-icons">
+        <!-- crown 1 -->
+        <img src="king.png" alt="The Elizers Academy" style="height: 100px;">
+        <!-- crown 2 -->
+        <img src="queen.png" alt="The Elizers Academy" style="height: 100px;">
+      </div>
+      <ul class="card-list">
+        <li>Master advanced positional and attacking concepts.</li>
+        <li>Analyze grandmaster-level games and strategies.</li>
+        <li>Train calculation, endgames, and tournament preparation.</li>
+      </ul>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <span class="progress-pct">-80%</span>
+      </div>
+      <button class="btn-start" onclick="window.location.href='expert.html'">Start Lessons</button>
+    </div>
+
+  </div>
+
+
+
+  <!-- FEATURED LESSONS -->
+  <div class="section-title">Featured Lessons</div>
+  <div class="lessons-grid">
+
+    <div class="lesson-card">
+      <div class="lesson-thumb">
+        <img src="chessboard.png" alt="The Elizers Academy" style="height: 60px;">
+      </div>
+      <p>Learn the fundamentals of piece development and king safety.</p>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-thumb">
+        <img src="chessboard.png" alt="The Elizers Academy" style="height: 60px;">
+      </div>
+      <p>Improve endgame technique with practical winning positions.</p>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-thumb">
+        <img src="chessboard.png" alt="The Elizers Academy" style="height: 60px;">
+      </div>
+      <p>Play stronger openings and avoid common beginner traps.</p>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-thumb">
+        <img src="chessboard.png" alt="The Elizers Academy" style="height: 60px;">
+      </div>
+      <p>Discover common tactical themes to win material and attacks.</p>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-thumb">
+        <img src="chessboard.png" alt="The Elizers Academy" style="height: 60px;">
+      </div>
+      <p>Understand pawn structures and long-term strategic plans.</p>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-thumb">
+        <img src="chessboard.png" alt="The Elizers Academy" style="height: 60px;">
+      </div>
+      <p>Analyze classic chess games to sharpen decision-making.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <div class="heading">About</div>
+      <div class="link">Learn More</div>
+    </div>
+    <div class="footer-col">
+      <div class="heading">Support</div>
+      <div class="link">Help Center</div>
+    </div>
+    <div class="footer-social">
+      <span>Follow Me</span>
+      <!-- Facebook -->
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </div>
+      <!-- Twitter/X -->
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+      </div>
+      <!-- Instagram -->
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="var(--dark)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="var(--dark)" stroke-width="2"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 | The Elizers Academy. All rights reserved.</div>
+</footer>
+
+
+
+</body>
+</html>

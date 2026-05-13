@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Courses – The Elizers Academy</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+ :root {
+      --cream:       #f5f0e8;
+      --dark:        #1a1008;
+      --brown:       #4a2c0a;
+      --brown-light: #7a4f2a;
+      --border:      #d6c9ae;
+      --blue:        #3a5a9a;
+      --blue-mid:    #4a6abf;
+      --blue-light:  #6a8ad4;
+      --purple:      #6a4abf;
+ }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+/* ─── NAV ─── */
+ nav {
+      background: #fff;
+      border-bottom: 2px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+.logo-text .name {
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.logo-text .sub {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.nav-center {
+  justify-self: center;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+ .nav-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+ .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--dark);
+    }
+
+    .profile-avatar svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .profile-info .title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-align: right;
+    }
+
+    .profile-info .role {
+      font-size: 11px;
+      color: var(--brown-light);
+      text-align: right;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    
+.page-header {
+  padding: 20px 32px;
+  background: var(--cream);
+}
+
+.btn-back {
+  background: var(--dark);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-back:hover {
+  background: var(--brown);
+}
+
+.btn-back:active {
+  transform: scale(0.97);
+}
+
+
+/* ─── MAIN ─── */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* ─── COURSE CARD ─── */
+.course-card {
+  background: #1f1f1f;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+  position: relative;
+}
+
+.course-title {
+  grid-column: span 2;
+  text-align: center;
+  font-weight: 800;
+  font-size: 18px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* mini chessboard */
+.mini-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  width: 120px;
+  height: 120px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mini-board div:nth-child(odd) {
+  background: var(--green);
+}
+.mini-board div:nth-child(even) {
+  background: #0e3d2d;
+}
+
+/* right content */
+.course-info p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* progress bubble */
+.progress-circle {
+  position: absolute;
+  right: 18px;
+  bottom: 60px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 4px solid var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  background: #1f1f1f;
+}
+
+/* button */
+.course-btn {
+  grid-column: span 2;
+  margin-top: 6px;
+  padding: 10px;
+  background: #f6f6f6;
+  color: #000;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+.course-thumb {
+  width: 120px;
+  height: 120px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+}
+
+.course-thumb img {
+  height: 90px;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    padding: 16px;
+  }
+
+  nav > * {
+    width: 100%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    position: static;
+    transform: none;
+    margin-top: 12px;
+  }
+
+  .nav-logo,
+  .nav-profile,
+  .nav-center,
+  .page-header,
+  .hero,
+  .header,
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  main {
+    padding: 20px 16px;
+  }
+
+  .courses-grid,
+  .skill-grid,
+  .lessons-grid,
+  .achievement-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card,
+  .skill-card,
+  .lesson-card,
+  .puzzle-card,
+  .achievement-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .course-thumb,
+  .lesson-thumb,
+  .mini-board,
+  .board,
+  iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .course-thumb img,
+  .lesson-thumb img {
+    width: 100%;
+    height: auto;
+  }
+
+  .progress-circle {
+    position: static;
+    margin: 12px auto 0;
+  }
+
+  .center-buttons,
+  .button-row,
+  .btn-row,
+  .side-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    padding: 14px 12px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .btn-back,
+  .course-btn,
+  button {
+    width: 100%;
+  }
+
+  h1,
+  .course-title,
+  .card-title .level,
+  .logo-text .name,
+  .center-title {
+    font-size: 1rem;
+  }
+
+  .board {
+    grid-template-columns: repeat(8, minmax(20px, 1fr));
+    grid-template-rows: repeat(8, minmax(20px, 1fr));
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="nav-logo">
+         <img src="ui4.png" alt="The Elizers Academy" style="height: 44px;">
+    <div class="logo-text">
+      <div class="name">The Elizers Academy</div>
+      <div class="sub">Chess Learning</div>
+    </div>
+  </div>
+
+  <div class="nav-center">COURSES</div>
+
+  <div class="nav-profile">
+    <div class="profile-info">
+      <div class="title">Profile</div>
+      <div class="role">Chess Master</div>
+    </div>
+    <div class="profile-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+  </div>
+</nav>
+
+
+<div class="page-header">
+  <button class="btn-back" onclick="window.location.href='dashboard.html'">← Back to Dashboard</button>
+</div>
+
+<main>
+
+  <div class="courses-grid">
+
+    <!-- CARD 1 -->
+    <div class="course-card">
+      <div class="course-title">QUEEN FUNDAMENTALS</div>
+
+      
+<div class="lesson-thumb course-thumb">
+  <img src="chessboard.png" alt="Chess Board Preview" style="width: 120px; height: 120px;">
+</div>
+
+
+      <div class="course-info">
+        <p>Learn how the queen moves, combines power with safety, and supports basic tactics. Master correct queen development without falling into beginner traps.</p>
+      </div>
+
+      <div class="progress-circle">99%</div>
+      <button class="course-btn">START COURSE</button>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="course-card">
+      <div class="course-title">QUEEN IN ATTACK & DEFENSE
+</div>
+
+      
+<div class="lesson-thumb course-thumb">
+  <img src="chessboard.png" alt="Chess Board Preview " style="width: 120px; height: 120px;">
+</div>
+
+      <div class="course-info">
+        <p>Use the queen effectively in attacks, checks, pins, and defensive situations. Learn when to coordinate and when to retreat.</p>
+      </div>
+
+      <div class="progress-circle">67%</div>
+      <button class="course-btn">START COURSE</button>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="course-card">
+      <div class="course-title">QUEEN & MIDDLEGAME STRATEGY</div>
+
+     
+<div class="lesson-thumb course-thumb">
+  <img src="chessboard.png" alt="Chess Board Preview " style="width: 120px; height: 120px;">
+</div>
+
+
+      <div class="course-info">
+        <p>Understand queen profiling, centralization, and how to dominate key squares in the middlegame without overexposing your position.</p>
+      </div>
+
+      <div class="progress-circle">45%</div>
+      <button class="course-btn">START COURSE</button>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="course-card">
+      <div class="course-title">ADVANCED QUEEN TECHNIQUES</div>
+
+     
+<div class="lesson-thumb course-thumb">
+  <img src="chessboard.png" alt="Chess Board Preview " style="width: 120px; height: 120px;">
+</div>
+
+
+      <div class="course-info">
+        <p>Master advanced ideas like queen sacrifices, mating nets, endgame transformations, and precision calculation with the queen.</p>
+      </div>
+
+      <div class="progress-circle">3%</div>
+      <button class="course-btn">START COURSE</button>
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+  document.querySelectorAll('.course-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      window.location.href = 'guide.html';
+    });
+  });
+</script>
+
+</body>
+</html>
+``

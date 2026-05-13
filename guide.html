@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chess Learning</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* COLORS */
+:root {
+  --cream: #f5f0e8;
+  --dark: #1a1008;
+  --brown: #4a2c0a;
+  --border: #2b67c2;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  background: #f2eee9;
+}
+
+/* TOP BAR */
+header {
+  background: #e5e1d9;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.logo {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.logo span {
+  font-weight: bold;
+}
+
+.center-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* MAIN TITLE */
+h1 {
+  text-align: center;
+  margin: 30px 0;
+}
+
+/* CONTENT */
+.container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+/* VIDEO BOX */
+.video {
+  width: 300px;
+  height: 300px;
+  background: black;
+  border: 2px solid #1e5cc3;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+/* CHESS BOARD */
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 40px);
+  grid-template-rows: repeat(8, 40px);
+}
+
+.square {
+  width: 40px;
+  height: 40px;
+}
+
+.dark {
+  background: #2f8f6a;
+}
+
+.light {
+  background: #e4e4e4;
+}
+
+/* TEXT */
+.description {
+  text-align: center;
+  margin: 15px;
+  font-size: 12px;
+}
+
+/* CENTER BUTTONS (PLAY, PAUSE, BACK TO COURSE) */
+.center-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* SIDE BUTTONS (BACK & NEXT) */
+.side-buttons {
+  position: relative;
+  margin-top: 40px;
+}
+
+.side-buttons button:first-child {
+  position: absolute;
+  left: 50px;
+}
+
+.side-buttons button:last-child {
+  position: absolute;
+  right: 50px;
+}
+
+
+.logo-img {
+  width: 45px;
+  height: 45px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-text {
+  text-align: right;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.profile-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #4a2c0a; /* same brown */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar svg {
+  width: 22px;
+  fill: white;
+}
+
+
+button {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    padding: 16px;
+  }
+
+  nav > * {
+    width: 100%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    position: static;
+    transform: none;
+    margin-top: 12px;
+  }
+
+  .nav-logo,
+  .nav-profile,
+  .nav-center,
+  .page-header,
+  .hero,
+  .header,
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  main {
+    padding: 20px 16px;
+  }
+
+  .courses-grid,
+  .skill-grid,
+  .lessons-grid,
+  .achievement-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card,
+  .skill-card,
+  .lesson-card,
+  .puzzle-card,
+  .achievement-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .course-thumb,
+  .lesson-thumb,
+  .mini-board,
+  .board,
+  iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .course-thumb img,
+  .lesson-thumb img {
+    width: 100%;
+    height: auto;
+  }
+
+  .progress-circle {
+    position: static;
+    margin: 12px auto 0;
+  }
+
+  .center-buttons,
+  .button-row,
+  .btn-row,
+  .side-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    padding: 14px 12px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .btn-back,
+  .course-btn,
+  button {
+    width: 100%;
+  }
+
+  h1,
+  .course-title,
+  .card-title .level,
+  .logo-text .name,
+  .center-title {
+    font-size: 1rem;
+  }
+
+  .board {
+    grid-template-columns: repeat(8, minmax(20px, 1fr));
+    grid-template-rows: repeat(8, minmax(20px, 1fr));
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+  
+<div class="logo">
+  <img src="ui4.png" alt="Logo" class="logo-img">
+  <span>THE ELIZERS ACADEMY<br>CHESS LEARNING</span>
+</div>
+
+
+  <div class="center-title">GUIDE</div>
+
+  
+<div class="profile">
+  <div class="profile-text">
+    PROFILE<br>CHESS MASTER
+  </div>
+  <div class="profile-avatar">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+    </svg>
+  </div>
+</div>
+
+</header>
+
+<h1>ACTIVE LEARNING: ITALIAN GAME OPENING.</h1>
+
+<div class="container">
+
+  
+
+<iframe id="lessonVideo"
+  width="300"
+  height="300"
+  src="https://www.youtube.com/embed/5aM6KP2VJtk"
+  frameborder="0"
+  allowfullscreen>
+</iframe>
+
+
+
+  <div class="board" id="board"></div>
+
+</div>
+
+<div class="center-buttons">
+  <button onclick="playVideo()">PLAY</button>
+  <button onclick="pauseVideo()">PAUSE</button>
+  <button onclick="window.location.href='dashboard.html'">BACK TO COURSE LIST</button>
+</div>
+
+<!-- SIDE BUTTONS -->
+<div class="side-buttons">
+  <button onclick="undoMove()">BACK</button>
+  <button onclick="redoMove()">NEXT</button>
+</div>
+
+
+
+<script>
+const video = document.getElementById("lessonVideo");
+
+function playVideo() {
+  video.play();
+}
+
+function pauseVideo() {
+  video.pause();
+}
+</script>
+
+
+<script>
+const board = document.getElementById("board");
+/* your chessboard code */
+</script>
+
+<!-- ✅ PUT IT HERE -->
+<script>
+function undoMove() {
+  if (currentMove >= 0) {
+    const move = moveHistory[currentMove];
+
+    if (move.to.firstChild) {
+      move.from.appendChild(move.to.firstChild);
+    }
+
+    currentMove--;
+  }
+}
+
+function redoMove() {
+  if (currentMove < moveHistory.length - 1) {
+    currentMove++;
+
+    const move = moveHistory[currentMove];
+
+    if (move.from.firstChild) {
+      move.to.appendChild(move.from.firstChild);
+    }
+  }
+}
+
+
+
+
+const pieces = {
+  r: "♜", n: "♞", b: "♝", q: "♛", k: "♚", p: "♟",
+  R: "♖", N: "♘", B: "♗", Q: "♕", K: "♔", P: "♙"
+};
+
+const startPosition = [
+  "r","n","b","q","k","b","n","r",
+  "p","p","p","p","p","p","p","p",
+  "","","","","","","","",
+  "","","","","","","","",
+  "","","","","","","","",
+  "","","","","","","","",
+  "P","P","P","P","P","P","P","P",
+  "R","N","B","Q","K","B","N","R"
+];
+
+let moveHistory = [];
+let currentMove = -1;
+
+// create board
+function createBoard() {
+  board.innerHTML = "";
+  startPosition.forEach((piece, i) => {
+    const square = document.createElement("div");
+    square.classList.add("square");
+    
+    square.classList.add(
+      (Math.floor(i / 8) + i) % 2 === 0 ? "light" : "dark"
+    );
+
+    if (piece) {
+      const pieceEl = document.createElement("div");
+      pieceEl.textContent = pieces[piece];
+      pieceEl.draggable = true;
+
+      pieceEl.addEventListener("dragstart", dragStart);
+
+      square.appendChild(pieceEl);
+    }
+
+    square.addEventListener("dragover", e => e.preventDefault());
+    square.addEventListener("drop", dropPiece);
+
+    board.appendChild(square);
+  });
+}
+
+let dragged;
+
+function dragStart(e) {
+  dragged = e.target;
+}
+
+function dropPiece(e) {
+  if (dragged) {
+    const from = dragged.parentElement;
+    const to = e.currentTarget;
+
+    moveHistory.push({
+      piece: dragged.textContent,
+      from,
+      to
+    });
+
+    currentMove++;
+
+    to.innerHTML = "";
+    to.appendChild(dragged);
+  }
+}
+
+createBoard();
+</script>
+``
+
+
+</body>
+</html>
+``

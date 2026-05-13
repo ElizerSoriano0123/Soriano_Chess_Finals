@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – The Elizers Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #f5f0e8;
+      --dark:    #1a1008;
+      --brown:   #4a2c0a;
+      --brown-light: #7a4f2a;
+      --input-bg: #f0ead8;
+      --border:  #d6c9ae;
+      --shadow:  rgba(74,44,10,0.12);
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(122,79,42,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(74,44,10,0.06) 0%, transparent 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px 44px 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 8px 40px var(--shadow);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Logo ── */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .logo svg {
+      width: 44px;
+      height: 44px;
+      fill: var(--brown);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .logo-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-text .sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--brown-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Heading ── */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.25;
+    }
+
+    /* ── Form ── */
+    .form-group {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--dark);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--brown);
+      box-shadow: 0 0 0 3px rgba(74,44,10,0.1);
+    }
+
+    .form-group input::placeholder {
+      color: #9e8e75;
+    }
+
+    /* email icon */
+    .form-group.email::before {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a2c0a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+
+    /* lock icon */
+    .form-group.password::before {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a2c0a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 15px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-login:hover  { background: var(--brown); }
+    .btn-login:active { transform: scale(0.98); }
+
+    /* ── Footer links ── */
+    .footer-links {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .footer-links a {
+      color: var(--brown-light);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--brown); }
+
+    .footer-links .divider {
+      display: block;
+      margin: 10px 0 4px;
+      font-size: 14px;
+      color: #9e8e75;
+    }
+
+    .footer-links .signup {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--dark);
+    }
+
+    .footer-links .signup:hover { color: var(--brown); }
+
+    .error-msg {
+      display: none;
+      background: #fce8e8;
+      border: 1px solid #e57373;
+      color: #c0392b;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .error-msg.show { display: block; }
+  </style>
+
+  <style>
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    padding: 16px;
+  }
+
+  nav > * {
+    width: 100%;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+    position: static;
+    transform: none;
+    margin-top: 12px;
+  }
+
+  .nav-logo,
+  .nav-profile,
+  .nav-center,
+  .page-header,
+  .hero,
+  .header,
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  main {
+    padding: 20px 16px;
+  }
+
+  .courses-grid,
+  .skill-grid,
+  .lessons-grid,
+  .achievement-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-card,
+  .skill-card,
+  .lesson-card,
+  .puzzle-card,
+  .achievement-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .course-thumb,
+  .lesson-thumb,
+  .mini-board,
+  .board,
+  iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .course-thumb img,
+  .lesson-thumb img {
+    width: 100%;
+    height: auto;
+  }
+
+  .progress-circle {
+    position: static;
+    margin: 12px auto 0;
+  }
+
+  .center-buttons,
+  .button-row,
+  .btn-row,
+  .side-buttons {
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  nav {
+    padding: 14px 12px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .btn-back,
+  .course-btn,
+  button {
+    width: 100%;
+  }
+
+  h1,
+  .course-title,
+  .card-title .level,
+  .logo-text .name,
+  .center-title {
+    font-size: 1rem;
+  }
+
+  .board {
+    grid-template-columns: repeat(8, minmax(20px, 1fr));
+    grid-template-rows: repeat(8, minmax(20px, 1fr));
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+</style>
+
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Logo -->
+    <div class="logo">
+     <img src="ui4.png" alt="The Elizers Academy" style="height: 44px;">
+      <div class="logo-text">
+        <div class="name">The Elizers Academy</div>
+        <div class="sub">Chess Learning</div>
+      </div>
+    </div>
+
+    <h1>Log in to your account</h1>
+
+    <div class="error-msg" id="errorMsg">Wrong email or password. Please try again.</div>
+
+    <div class="form-group email">
+      <input type="email" id="emailInput" placeholder="Email address" autocomplete="email"/>
+    </div>
+
+    <div class="form-group password">
+      <input type="password" id="passwordInput" placeholder="Password" autocomplete="current-password"/>
+    </div>
+
+    <button class="btn-login" onclick="handleLogin()">Log in</button>
+
+    <div class="footer-links">
+      <a href="#">Forgot password?</a>
+      <span class="divider">Don't have an account?</span>
+      <a href="#" class="signup">Sign up</a>
+    </div>
+
+  </div>
+
+<script>
+  // ── Account credentials ──
+  // You can add more accounts here!
+  const accounts = [
+    { email: "chessmaster@elizers.com", password: "chess123" },
+    { email: "admin@elizers.com",       password: "admin123" }
+  ];
+
+  function handleLogin() {
+    const email    = document.getElementById('emailInput').value.trim();
+    const password = document.getElementById('passwordInput').value;
+    const errorMsg = document.getElementById('errorMsg');
+
+    const match = accounts.find(a => a.email === email && a.password === password);
+
+    if (match) {
+      errorMsg.classList.remove('show');
+      // Go to dashboard
+      window.location.href = 'dashboard.html';
+    } else {
+      errorMsg.classList.add('show');
+    }
+  }
+
+  // Allow pressing Enter to log in
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') handleLogin();
+  });
+</script>
+</body>
+</html>
