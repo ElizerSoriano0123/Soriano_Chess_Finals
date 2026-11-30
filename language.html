@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Language – The Elizers Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #f5f0e8;
+      --dark:         #1a1008;
+      --brown:        #4a2c0a;
+      --brown-light:  #7a4f2a;
+      --border:       #d6c9ae;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 2px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-text .sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brown-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color 0.2s;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover { color: var(--brown); }
+
+    .nav-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--dark);
+    }
+
+    .profile-avatar svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .profile-info .title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-align: right;
+    }
+
+    .profile-info .role {
+      font-size: 11px;
+      color: var(--brown-light);
+      text-align: right;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 32px 32px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      padding: 8px 14px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-back:hover { background: var(--brown); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 16px 0 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .page-header .icon {
+      font-size: 32px;
+    }
+
+    /* ── SETTINGS CARD ── */
+    .card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid var(--dark);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--cream);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    .setting-row label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .setting-row input[type="text"],
+    .setting-row select {
+      width: 200px;
+      padding: 8px;
+      border: 2px solid var(--dark);
+      border-radius: 4px;
+      background: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+    }
+
+    .setting-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-save {
+      padding: 10px 22px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-save:hover { background: var(--brown); }
+
+    .btn-reset {
+      padding: 10px 22px;
+      background: #fff;
+      color: var(--dark);
+      border: 2px solid var(--dark);
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover { background: var(--cream); }
+
+    .save-message {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    /* dark theme */
+    body.dark-mode { background: #2b1d10; color: #fff; }
+    body.dark-mode .card { background: #3a2814; }
+    body.dark-mode .setting-row { background: #4a3420; }
+    body.dark-mode .save-message { color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      padding: 18px 32px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        padding: 16px;
+      }
+
+      nav > * {
+        width: 100%;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 12px;
+      }
+
+      .nav-logo,
+      .nav-profile {
+        justify-content: center;
+        text-align: center;
+      }
+
+      main {
+        padding: 20px 16px;
+      }
+
+      .setting-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .setting-row input[type="text"],
+      .setting-row select {
+        width: 100%;
+      }
+    }
+
+    .current-text {
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .option-btn {
+      background: var(--cream);
+      color: var(--dark);
+      border: 2px solid var(--dark);
+      border-radius: 6px;
+      padding: 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .option-btn:hover { background: var(--border); }
+
+    .option-btn.selected {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .setting-row input[type="range"] {
+      width: 200px;
+    }
+
+    .preview {
+      display: grid;
+      grid-template-columns: repeat(4, 50px);
+      width: 206px;
+      border: 3px solid var(--brown);
+      margin: 0 auto 18px;
+    }
+
+    .preview div {
+      width: 50px;
+      height: 50px;
+    }
+
+    .classic .sq-light { background: #ffffff; }
+    .classic .sq-dark  { background: #777777; }
+    .wood .sq-light    { background: #f0d9b5; }
+    .wood .sq-dark     { background: #b58863; }
+    .green .sq-light   { background: #eeeed2; }
+    .green .sq-dark    { background: #769656; }
+
+    .signout-text {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    body.dark-mode .option-btn { background: #4a3420; color: #fff; border-color: #fff; }
+    body.dark-mode .option-btn.selected { background: #fff; color: #1a1008; }
+    body.dark-mode .btn-reset { background: #3a2814; color: #fff; border-color: #fff; }
+
+    @media (max-width: 900px) {
+      .setting-row input[type="range"] { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="ui4.png" alt="The Elizers Academy" style="height: 44px;">
+    <div class="logo-text">
+      <div class="name">The Elizers Academy</div>
+      <div class="sub">Chess Learning</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="play.html">Play</a></li>
+    <li><a href="lessons.html">Lessons</a></li>
+    <li><a href="puzzles.html">Puzzles</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="leaderboards.html">Leaderboard</a></li>
+  </ul>
+
+  <div class="nav-profile" onclick="window.location.href='profile.html'">
+    <div class="profile-info">
+      <div class="title">Profile</div>
+      <div class="role">Chess Master</div>
+    </div>
+    <div class="profile-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <button class="btn-back" onclick="window.location.href='profile.html'">Back to Profile</button>
+
+  <div class="page-header">
+    <span class="icon">🌐</span>
+    <span>Language</span>
+  </div>
+
+  <div class="card">
+    <div class="current-text">Current language: <b id="currentText">English</b></div>
+
+    <div class="option-grid">
+      <button class="option-btn" onclick="chooseLanguage('English')">English</button>
+      <button class="option-btn" onclick="chooseLanguage('Filipino')">Filipino</button>
+      <button class="option-btn" onclick="chooseLanguage('Spanish')">Spanish</button>
+      <button class="option-btn" onclick="chooseLanguage('Japanese')">Japanese</button>
+    </div>
+
+    <div class="button-row">
+      <button class="btn-save" onclick="saveLanguage()">Save Changes</button>
+      <button class="btn-reset" onclick="resetLanguage()">Reset</button>
+    </div>
+
+    <div class="save-message" id="saveMessage"></div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>© 2026 | The Elizers Academy. All rights reserved.</footer>
+
+<script>
+  var chosen = 'English';
+
+  function showSelected() {
+    var buttons = document.getElementsByClassName('option-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      if (buttons[i].innerText == chosen) {
+        buttons[i].classList.add('selected');
+      } else {
+        buttons[i].classList.remove('selected');
+      }
+    }
+  }
+
+  function chooseLanguage(name) {
+    chosen = name;
+    showSelected();
+  }
+
+  function saveLanguage() {
+    localStorage.setItem('language', chosen);
+    document.getElementById('currentText').innerText = chosen;
+    document.getElementById('saveMessage').innerText = 'Language saved!';
+  }
+
+  function resetLanguage() {
+    localStorage.removeItem('language');
+    chosen = 'English';
+    showSelected();
+    document.getElementById('currentText').innerText = 'English';
+    document.getElementById('saveMessage').innerText = 'Language reset to English.';
+  }
+
+  var savedLanguage = localStorage.getItem('language');
+  if (savedLanguage) {
+    chosen = savedLanguage;
+    document.getElementById('currentText').innerText = savedLanguage;
+  }
+  showSelected();
+
+  if (localStorage.getItem('theme') == 'Dark') {
+    document.body.classList.add('dark-mode');
+  }
+</script>
+
+</body>
+</html>

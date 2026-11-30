@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inbox – The Elizers Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #f5f0e8;
+      --dark:         #1a1008;
+      --brown:        #4a2c0a;
+      --brown-light:  #7a4f2a;
+      --border:       #d6c9ae;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 2px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-text .sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brown-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color 0.2s;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover { color: var(--brown); }
+
+    .nav-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--dark);
+    }
+
+    .profile-avatar svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .profile-info .title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-align: right;
+    }
+
+    .profile-info .role {
+      font-size: 11px;
+      color: var(--brown-light);
+      text-align: right;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 32px 32px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      padding: 8px 14px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-back:hover { background: var(--brown); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 16px 0 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .page-header .icon {
+      font-size: 32px;
+    }
+
+    .unread-badge {
+      background: var(--brown);
+      color: #fff;
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── INBOX LAYOUT ── */
+    .inbox-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 2px solid var(--dark);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      background: #fff;
+      color: var(--dark);
+      border: 2px solid var(--dark);
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .btn-small:hover { background: var(--cream); }
+
+    /* message list */
+    .msg-item {
+      background: var(--cream);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      border-left: 4px solid transparent;
+    }
+
+    .msg-item:hover { background: var(--border); }
+
+    .msg-item .sender {
+      font-size: 11px;
+      color: var(--brown-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .msg-item .subject {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .msg-item.unread {
+      border-left: 4px solid var(--brown);
+    }
+
+    .msg-item.unread .subject {
+      font-weight: 700;
+    }
+
+    .msg-item.selected {
+      background: var(--border);
+    }
+
+    /* message view */
+    .view-sender {
+      font-size: 12px;
+      color: var(--brown-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .view-subject {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .view-body {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      min-height: 120px;
+    }
+
+    .btn-delete {
+      padding: 8px 16px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-delete:hover { background: var(--brown); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      padding: 18px 32px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        padding: 16px;
+      }
+
+      nav > * {
+        width: 100%;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 12px;
+      }
+
+      .nav-logo,
+      .nav-profile {
+        justify-content: center;
+        text-align: center;
+      }
+
+      main {
+        padding: 20px 16px;
+      }
+
+      .inbox-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="ui4.png" alt="The Elizers Academy" style="height: 44px;">
+    <div class="logo-text">
+      <div class="name">The Elizers Academy</div>
+      <div class="sub">Chess Learning</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="play.html">Play</a></li>
+    <li><a href="lessons.html">Lessons</a></li>
+    <li><a href="puzzles.html">Puzzles</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="leaderboards.html">Leaderboard</a></li>
+  </ul>
+
+  <div class="nav-profile" onclick="window.location.href='profile.html'">
+    <div class="profile-info">
+      <div class="title">Profile</div>
+      <div class="role">Chess Master</div>
+    </div>
+    <div class="profile-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <button class="btn-back" onclick="window.location.href='profile.html'">Back to Profile</button>
+
+  <div class="page-header">
+    <span class="icon">✉️</span>
+    <span>Inbox</span>
+    <span class="unread-badge"><span id="unreadCount">5</span> unread</span>
+  </div>
+
+  <div class="inbox-layout">
+
+    <!-- LEFT: MESSAGE LIST -->
+    <div class="card">
+      <div class="card-title">Messages</div>
+      <button class="btn-small" onclick="markAllRead()">Mark all as read</button>
+
+      <div id="emptyText" style="display: none; font-size: 13px;">No messages.</div>
+
+      <div class="msg-item unread" onclick="openMessage(0)">
+        <div class="sender">Elizer</div>
+        <div class="subject">Welcome to The Elizers Academy</div>
+      </div>
+
+      <div class="msg-item unread" onclick="openMessage(1)">
+        <div class="sender">Ben</div>
+        <div class="subject">Ben challenged you to a match</div>
+      </div>
+
+      <div class="msg-item unread" onclick="openMessage(2)">
+        <div class="sender">Lessons</div>
+        <div class="subject">You reached 15% in Beginner</div>
+      </div>
+
+      <div class="msg-item unread" onclick="openMessage(3)">
+        <div class="sender">Puzzles</div>
+        <div class="subject">A new daily puzzle is ready</div>
+      </div>
+
+      <div class="msg-item unread" onclick="openMessage(4)">
+        <div class="sender">Leaderboard</div>
+        <div class="subject">Weekly leaderboard update</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: MESSAGE VIEW -->
+    <div class="card">
+      <div class="card-title">Message</div>
+      <div class="view-sender" id="viewSender"></div>
+      <div class="view-subject" id="viewSubject">Select a message to read it.</div>
+      <div class="view-body" id="viewBody"></div>
+      <button class="btn-delete" id="deleteBtn" style="display: none;" onclick="deleteMessage()">Delete Message</button>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>© 2026 | The Elizers Academy. All rights reserved.</footer>
+
+<script>
+  var senders = ['Elizer', 'Ben', 'Lessons', 'Puzzles', 'Leaderboard'];
+
+  var subjects = [
+    'Welcome to The Elizers Academy',
+    'Ben challenged you to a match',
+    'You reached 15% in Beginner',
+    'A new daily puzzle is ready',
+    'Weekly leaderboard update'
+  ];
+
+  var bodies = [
+    'Welcome, Chessmaster! Start with the Beginner lessons, solve puzzles every day, and play matches to climb the leaderboard. Good luck!',
+    'Ben wants to play a Blitz (3 + 2) game with you. Go to the Play page and choose a time control to find a match.',
+    'Great job! You finished 15% of the Beginner course. Keep going to unlock the Intermediate lessons.',
+    'Your daily puzzle is waiting in the Puzzles page. Solve it to keep your streak going.',
+    'The weekly leaderboard has been updated. Play more matches to earn points and move up the ranks.'
+  ];
+
+  var selectedMessage = -1;
+
+  function openMessage(n) {
+    var items = document.getElementsByClassName('msg-item');
+
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.remove('selected');
+    }
+
+    items[n].classList.add('selected');
+    items[n].classList.remove('unread');
+
+    document.getElementById('viewSender').innerText = 'From: ' + senders[n];
+    document.getElementById('viewSubject').innerText = subjects[n];
+    document.getElementById('viewBody').innerText = bodies[n];
+    document.getElementById('deleteBtn').style.display = 'inline-block';
+
+    selectedMessage = n;
+    updateCount();
+  }
+
+  function markAllRead() {
+    var items = document.getElementsByClassName('msg-item');
+
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.remove('unread');
+    }
+
+    updateCount();
+  }
+
+  function deleteMessage() {
+    if (selectedMessage == -1) {
+      return;
+    }
+
+    var items = document.getElementsByClassName('msg-item');
+    items[selectedMessage].style.display = 'none';
+    items[selectedMessage].classList.remove('unread');
+
+    document.getElementById('viewSender').innerText = '';
+    document.getElementById('viewSubject').innerText = 'Select a message to read it.';
+    document.getElementById('viewBody').innerText = '';
+    document.getElementById('deleteBtn').style.display = 'none';
+
+    selectedMessage = -1;
+    updateCount();
+
+    var anyLeft = false;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].style.display != 'none') {
+        anyLeft = true;
+      }
+    }
+
+    if (anyLeft == false) {
+      document.getElementById('emptyText').style.display = 'block';
+    }
+  }
+
+  function updateCount() {
+    var unread = document.getElementsByClassName('unread');
+    document.getElementById('unreadCount').innerText = unread.length;
+  }
+</script>
+
+</body>
+</html>
