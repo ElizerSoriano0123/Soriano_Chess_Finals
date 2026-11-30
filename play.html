@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Play – The Elizers Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #f5f0e8;
+      --dark:         #1a1008;
+      --brown:        #4a2c0a;
+      --brown-light:  #7a4f2a;
+      --border:       #d6c9ae;
+      --teal:         #2a7a6a;
+      --green:        #1fa83a;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 2px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-text .sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brown-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color 0.2s;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover { color: var(--brown); }
+
+    .nav-links a.active { border-bottom: 2px solid var(--dark); }
+
+    .nav-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--dark);
+    }
+
+    .profile-avatar svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .profile-info .title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-align: right;
+    }
+
+    .profile-info .role {
+      font-size: 11px;
+      color: var(--brown-light);
+      text-align: right;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 32px 32px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      padding: 8px 14px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+
+    .btn-back:hover { background: var(--brown); }
+
+    .play-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 2px solid var(--dark);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    /* ── FINDING MATCH ── */
+    .match-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .time-btn {
+      background: #fff;
+      border: 2px solid var(--dark);
+      border-radius: 6px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .time-btn:hover { background: var(--cream); }
+
+    .time-btn .time {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .time-btn .mode {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .board-area {
+      background: var(--cream);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .board-area img {
+      height: 320px;
+    }
+
+    /* ── SIDE CARDS ── */
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .side-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .player {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #fff;
+      padding: 18px 32px;
+      text-align: center;
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        padding: 16px;
+      }
+
+      nav > * {
+        width: 100%;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 12px;
+      }
+
+      .nav-logo,
+      .nav-profile {
+        justify-content: center;
+        text-align: center;
+      }
+
+      main {
+        padding: 20px 16px;
+      }
+
+      .play-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .time-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="ui4.png" alt="The Elizers Academy" style="height: 44px;">
+    <div class="logo-text">
+      <div class="name">The Elizers Academy</div>
+      <div class="sub">Chess Learning</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="play.html" class="active">Play</a></li>
+    <li><a href="lessons.html">Lessons</a></li>
+    <li><a href="puzzles.html">Puzzles</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="leaderboards.html">Leaderboard</a></li>
+  </ul>
+
+  <div class="nav-profile" onclick="window.location.href='profile.html'">
+    <div class="profile-info">
+      <div class="title">Profile</div>
+      <div class="role">Chess Master</div>
+    </div>
+    <div class="profile-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <button class="btn-back" onclick="window.location.href='dashboard.html'">Back to Home</button>
+
+  <div class="play-layout">
+
+    <!-- LEFT: FINDING MATCH -->
+    <div class="card">
+      <div class="match-title">Finding Match</div>
+
+      <div class="time-row">
+        <button class="time-btn"><span class="time">2 + 1</span><span class="mode">Bullet</span></button>
+        <button class="time-btn"><span class="time">3 + 2</span><span class="mode">Blitz</span></button>
+        <button class="time-btn"><span class="time">10 + 5</span><span class="mode">Rapid</span></button>
+        <button class="time-btn"><span class="time">30 + 20</span><span class="mode">Classical</span></button>
+      </div>
+
+      <div class="board-area">
+        <img src="chessboard.png" alt="Chessboard">
+      </div>
+    </div>
+
+    <!-- RIGHT: SIDE CARDS -->
+    <div class="side">
+
+      <div class="card">
+        <div class="side-title">Online Players</div>
+        <div class="player"><span class="dot"></span>Elizer</div>
+        <div class="player"><span class="dot"></span>Ben</div>
+        <div class="player"><span class="dot"></span>Char</div>
+        <div class="player"><span class="dot"></span>Kai</div>
+        <div class="player"><span class="dot"></span>Matt</div>
+      </div>
+
+      <div class="card">
+        <div class="side-title">Your Stats</div>
+        <div class="stats-grid">
+          <div>Total games</div>
+          <div>Victories</div>
+          <div>Rated games</div>
+          <div>Draws</div>
+          <div>Time spent playing</div>
+          <div>Defeats</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>© 2026 | The Elizers Academy. All rights reserved.</footer>
+
+</body>
+</html>

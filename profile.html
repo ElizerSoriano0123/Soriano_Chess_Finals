@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile – The Elizers Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:        #f5f0e8;
+      --dark:         #1a1008;
+      --brown:        #4a2c0a;
+      --brown-light:  #7a4f2a;
+      --border:       #d6c9ae;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 2px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .logo-text .sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brown-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      transition: color 0.2s;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover { color: var(--brown); }
+
+    .nav-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--dark);
+    }
+
+    .profile-avatar svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+
+    .profile-info .title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-align: right;
+    }
+
+    .profile-info .role {
+      font-size: 11px;
+      color: var(--brown-light);
+      text-align: right;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 32px 32px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      padding: 8px 14px;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-back:hover { background: var(--brown); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 16px 0 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .header-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-avatar svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--dark);
+    }
+
+    /* ── PROFILE LAYOUT ── */
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 2px solid var(--dark);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    /* left card */
+    .user-card {
+      text-align: center;
+    }
+
+    .user-avatar {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--brown);
+      border: 2px solid var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar svg {
+      width: 48px;
+      height: 48px;
+      fill: #fff;
+    }
+
+    .user-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .user-level {
+      font-size: 12px;
+      color: var(--brown-light);
+      margin-bottom: 16px;
+    }
+
+    .user-links {
+      list-style: none;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .user-links li {
+      padding: 6px 0;
+      cursor: pointer;
+    }
+
+    .user-links li:hover { color: var(--brown-light); }
+
+    /* right card */
+    .details-card {
+      border-style: dashed;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--cream);
+      border-radius: 6px;
+      padding: 18px 8px;
+      text-align: center;
+    }
+
+    .stat-box .value {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .stat-box .label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brown-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .info-box {
+      background: var(--cream);
+      border-radius: 6px;
+      padding: 20px;
+      min-height: 90px;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      padding: 18px 32px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        padding: 16px;
+      }
+
+      nav > * {
+        width: 100%;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 12px;
+      }
+
+      .nav-logo,
+      .nav-profile {
+        justify-content: center;
+        text-align: center;
+      }
+
+      main {
+        padding: 20px 16px;
+      }
+
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="ui4.png" alt="The Elizers Academy" style="height: 44px;">
+    <div class="logo-text">
+      <div class="name">The Elizers Academy</div>
+      <div class="sub">Chess Learning</div>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="play.html">Play</a></li>
+    <li><a href="lessons.html">Lessons</a></li>
+    <li><a href="puzzles.html">Puzzles</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="leaderboards.html">Leaderboard</a></li>
+  </ul>
+
+  <div class="nav-profile" onclick="window.location.href='profile.html'">
+    <div class="profile-info">
+      <div class="title">Profile</div>
+      <div class="role">Chess Master</div>
+    </div>
+    <div class="profile-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <button class="btn-back" onclick="window.location.href='dashboard.html'">Back to Home</button>
+
+  <div class="page-header">
+    <div class="header-avatar">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+    <span>My Profile</span>
+  </div>
+
+  <div class="profile-layout">
+
+    <!-- LEFT: USER CARD -->
+    <div class="card user-card">
+      <div class="user-avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+      <div class="user-name">John Doe</div>
+      <div class="user-level">Beginner</div>
+
+      <ul class="user-links">
+        <li>Inbox</li>
+        <li>Preferences</li>
+        <li>Sign Out</li>
+      </ul>
+
+      <ul class="user-links">
+        <li>Language</li>
+        <li>Sound</li>
+        <li>Theme</li>
+        <li>Speed</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT: DETAILS -->
+    <div class="card details-card">
+
+      <div class="section-title">Stats Overview</div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="value">0</div><div class="label">Games</div></div>
+        <div class="stat-box"><div class="value">0</div><div class="label">Wins</div></div>
+        <div class="stat-box"><div class="value">0</div><div class="label">Draws</div></div>
+        <div class="stat-box"><div class="value">0</div><div class="label">Losses</div></div>
+        <div class="stat-box"><div class="value">0</div><div class="label">Points</div></div>
+      </div>
+
+      <div class="section-title">Progress</div>
+      <div class="info-box">No progress yet. Start a lesson to begin.</div>
+
+      <div class="section-title">Recent Activity</div>
+      <div class="info-box">No recent activity.</div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>© 2026 | The Elizers Academy. All rights reserved.</footer>
+
+</body>
+</html>
